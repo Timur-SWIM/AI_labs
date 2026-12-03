@@ -288,6 +288,14 @@ def main() -> int:
     write_csv("data/patterns.csv", pd.concat(long_frames, ignore_index=True))
 
     write_csv("results/stable_patterns.csv", stable_rows)
+    trace_rows = []
+    for k, trace in energy_traces.items():
+        for update_index, energy_value in enumerate(trace):
+            trace_rows.append({
+                "K": k, "N": n, "seed": seed, "update_idx": update_index,
+                "energy": float(energy_value),
+            })
+    write_csv("results/energy_trace.csv", trace_rows)
     dynamics = dynamics_comparison(size=size, noise_k=config["recall_noise_k"], seed=seed)
     write_csv("results/dynamics.csv", dynamics["rows"])
     compare_frame = write_csv("results/compare_k.csv", compare_rows)
