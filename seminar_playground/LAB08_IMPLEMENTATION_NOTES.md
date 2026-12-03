@@ -129,7 +129,7 @@ MPLCONFIGDIR=/tmp/mpl python -m pytest -q
 
 Фактические результаты последнего прогона:
 
-- `seminar_playground`: **77 passed in 60.78s** (включая 8 AppTest-сценариев ЛР8).
+- `seminar_playground`: **77 passed in 58.91s** (включая 8 AppTest-сценариев ЛР8).
 - `lab08`: **2 passed in 0.66s**.
 
 AppTest покрывает: главную → ЛР8, три экрана без одновременного ЛР7,
