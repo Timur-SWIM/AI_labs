@@ -1,8 +1,6 @@
-# MLP Playground — ЛР №6
+# MLP Playground — ЛР6 и ЛР7
 
-Локальный интерактивный тренажёр к ЛР6: один нейрон, градиентный спуск, настоящая NumPy MLP с паузой/продолжением и диагностические задания. Он не подключается к серверам, SSH, VPN, базам данных или внешним API. Все результаты живут в памяти вкладки браузера и экспортируются пользователем.
-
-Математика автономно перенесена из `lab06/src/mlp.py` этого репозитория. Исходная ЛР6 не меняется. Соглашение: `x=rho*cos(phi)`, `y=rho*sin(phi)`.
+Локальное учебное приложение на Streamlit. Главная страница ведёт в ЛР6, ЛР7 или справку; результаты живут только в текущей браузерной сессии.
 
 ## Запуск без Docker
 
@@ -13,7 +11,7 @@ cd seminar_playground
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
 Windows PowerShell:
@@ -25,33 +23,47 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-Либо используйте `./run.sh` или `./run.ps1` после создания окружения. Откройте http://127.0.0.1:8501.
+Откройте http://127.0.0.1:8501.
 
-## Docker
+## Docker: закрытый режим по умолчанию
 
 ```bash
 cd seminar_playground
 docker compose build
 docker compose up -d
 docker compose ps
-docker compose logs -f
 curl -f http://127.0.0.1:8501/_stcore/health
 docker compose down
 ```
 
-По умолчанию порт опубликован только на `127.0.0.1` Docker-хоста. Образ основан на официальном multi-arch `python:3.12-slim`; зависимости являются pure/Python wheels для обычных amd64/arm64. Проверяйте сборку на целевой архитектуре.
+`compose.yaml` публикует порт только на `127.0.0.1`. Образ работает без root, с read-only filesystem, tmpfs и лимитами ресурсов.
 
-### Ubuntu VM → браузер физического хоста
+### Ubuntu VM → браузер физического компьютера
 
-`localhost` контейнера — это не localhost VM, а localhost VM — не localhost физического хоста. Оставьте закрытый compose-режим в VM и с физического хоста сделайте туннель (при настроенном SSH-доступе к собственной VM):
+Оставьте закрытый compose-режим в VM и используйте SSH-туннель:
 
 ```bash
 ssh -N -L 8501:127.0.0.1:8501 USER@VM_IP
 ```
 
-В Windows PowerShell встроенная команда такая же. При занятом порте: `ssh -N -L 18501:127.0.0.1:8501 USER@VM_IP`, затем откройте `http://127.0.0.1:18501`. Для VM за NAT нужны доступный адрес SSH или port forwarding гипервизора.
+Затем откройте http://127.0.0.1:8501 на физическом компьютере.
 
-Менее приватный вариант только для собственной VM/LAN: `docker compose -f compose.yaml -f compose.lan.yaml up -d --build`, затем `http://VM_IP:8501`. Это открывает сервис на интерфейс VM: используйте bridged/host-only сеть или NAT forwarding, firewall и не публикуйте порт в интернет; после занятия вернитесь к обычному `docker compose down` и закрытому режиму.
+### Опциональный LAN/Tailscale override
+
+`compose.lan.yaml` — только шаблон для доверенной сети. Он не содержит персональных IP по умолчанию. Перед запуском укажите фактические адреса интерфейсов:
+
+```bash
+LAN_BIND_IP=192.168.x.y TAILSCALE_BIND_IP=100.x.y.z \
+  docker compose -f compose.yaml -f compose.lan.yaml up -d --build
+```
+
+Проверьте `ip -brief address` и `tailscale ip -4`. Доступ также зависит от firewall и Tailscale ACL. Не публикуйте сервис в интернет.
+
+## Лаборатории
+
+- **ЛР6 · Как обучается сеть** — четыре последовательных упражнения: один нейрон, градиентный спуск, живая MLP, диагностика.
+- **ЛР7 · Как выбрать модель** — мастер из пяти этапов: данные, постановка, обучение, сравнение, Orange.
+- **Теория и справка** — Train/Test/Control, Loss, GF/BF, overfitting и Orange.
 
 ## Проверки
 
@@ -60,6 +72,8 @@ python -m pip install -r requirements-dev.txt
 pytest -q
 ```
 
-`tests/` проверяет формулы, Adam pause/resume, нормализацию, экспорт и независимость сессий. `docker compose config -q` проверяет compose-описание.
+См. [STUDENT_GUIDE.md](STUDENT_GUIDE.md), [TEACHER_GUIDE.md](TEACHER_GUIDE.md), [UX_REVIEW.md](UX_REVIEW.md), [LAB07_IMPLEMENTATION_NOTES.md](LAB07_IMPLEMENTATION_NOTES.md).
 
-См. также [STUDENT_GUIDE.md](STUDENT_GUIDE.md), [TEACHER_GUIDE.md](TEACHER_GUIDE.md), [EXERCISES.md](EXERCISES.md).
+## ЛР7: сравнение моделей
+
+Маршрут: «Данные и постановка» → «Эксперименты» → «Выводы и Orange». Зафиксируйте Train/Test/Control и признаки, обучите и сохраните А, нажмите «Новый эксперимент», обучите и сохраните Б. История привязана к данным и не очищается при смене архитектуры. По Test выберите сохранённую модель, зафиксируйте её и только затем откройте Control. На последнем экране одна кнопка скачивает ZIP с CSV, JSON исследования и инструкцией Orange; без сохранённого архива история браузерной сессии может исчезнуть.
