@@ -1,0 +1,9 @@
+# Opt-in template. Set actual interface addresses before using this file.
+# Example:
+# LAN_BIND_IP=192.168.1.20 TAILSCALE_BIND_IP=100.64.0.10 \
+#   docker compose -f compose.yaml -f compose.lan.yaml up -d
+services:
+  seminar-playground:
+    ports:
+      - "${LAN_BIND_IP:?Set LAN_BIND_IP to an address on this host}:8501:8501"
+      - "${TAILSCALE_BIND_IP:?Set TAILSCALE_BIND_IP to the host Tailscale address}:8501:8501"
