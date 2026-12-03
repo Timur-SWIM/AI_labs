@@ -11,8 +11,9 @@ from src.lessons import neuron_metrics, descent_step
 from src.exports import csv_bytes, json_bytes, markdown_report, parity_png
 from src.scenarios import SCENARIOS, success
 from src.lab07_ui import render_lab07
+from src.lab08_ui import render_lab08
 
-st.set_page_config(page_title="MLP Playground — ЛР6 и ЛР7", page_icon="🧠", layout="wide")
+st.set_page_config(page_title="MLP Playground — ЛР6, ЛР7 и ЛР8", page_icon="🧠", layout="wide")
 
 def notice(text): st.caption("Вычислено по текущему эксперименту · " + text)
 def footer(observation, question):
@@ -26,24 +27,31 @@ def init():
 init()
 
 st.sidebar.title("MLP Playground")
-route = st.sidebar.radio("Раздел", ["Главная", "ЛР6 · Как обучается сеть", "ЛР7 · Как выбрать модель", "Теория и справка"], key="global_route")
+route = st.sidebar.radio("Раздел", ["Главная", "ЛР6 · Как обучается сеть", "ЛР7 · Как выбрать модель", "ЛР8 · Ассоциативная память", "Теория и справка"], key="global_route")
 if route == "Главная":
     st.title("🧠 MLP Playground")
     st.subheader("Учебный семинар по многослойным сетям")
     st.write("Выберите лабораторную, сформулируйте гипотезу, проведите реальный эксперимент и объясните результат.")
-    left, right = st.columns(2)
+    left, middle, right = st.columns(3)
     with left:
         st.markdown("### ЛР6 · Как обучается сеть")
         st.write("90 минут: один нейрон, градиентный спуск, живая MLP и диагностика.")
         st.button("Начать ЛР6", type="primary", on_click=lambda: st.session_state.update(global_route="ЛР6 · Как обучается сеть"))
-    with right:
+    with middle:
         st.markdown("### ЛР7 · Как выбрать модель")
         st.write("Три шага: подготовьте данные, сравните две модели и сделайте вывод по Control.")
         st.button("Начать ЛР7", type="primary", on_click=lambda: st.session_state.update(global_route="ЛР7 · Как выбрать модель"))
+    with right:
+        st.markdown("### ЛР8 · Ассоциативная память")
+        st.write("Обучите сеть Хопфилда сохранять изображения и проверьте, что она восстановит образ из шума.")
+        st.button("Начать ЛР8", type="primary", on_click=lambda: st.session_state.update(global_route="ЛР8 · Ассоциативная память"))
     st.info("Сейчас нужно: выбрать маршрут. Все вычисления выполняются локально в текущей сессии браузера.")
     st.stop()
 if route == "ЛР7 · Как выбрать модель":
     render_lab07()
+    st.stop()
+if route == "ЛР8 · Ассоциативная память":
+    render_lab08()
     st.stop()
 if route == "Теория и справка":
     st.title("Теория и справка")
@@ -55,6 +63,8 @@ if route == "Теория и справка":
     st.write("Если Train Loss уменьшается, а Test Loss перестаёт улучшаться, это сигнал проверить сложность модели и обобщение.")
     st.subheader("Orange")
     st.write("ZIP содержит исходные CSV и инструкцию. Orange обучает собственную модель; веса NumPy-MLP туда не импортируются.")
+    st.subheader("Сеть Хопфилда (ЛР8)")
+    st.write("Ассоциативная память хранит образы в симметричной матрице связей W по правилу Хебба. Состояния биполярные (−1/+1), энергия E=−0.5·sᵀWs; Orange не содержит стандартного виджета сети Хопфилда и только визуализирует экспортированные CSV.")
     st.stop()
 
 st.title("🧠 MLP Playground — ЛР №6")

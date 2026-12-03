@@ -1,6 +1,6 @@
-# MLP Playground — ЛР6 и ЛР7
+# MLP Playground — ЛР6, ЛР7 и ЛР8
 
-Локальное учебное приложение на Streamlit. Главная страница ведёт в ЛР6, ЛР7 или справку; результаты живут только в текущей браузерной сессии.
+Локальное учебное приложение на Streamlit. Главная страница ведёт в ЛР6, ЛР7, ЛР8 или справку; результаты живут в текущей браузерной сессии и экспортируются в JSON/ZIP.
 
 ## Запуск без Docker
 
@@ -63,7 +63,8 @@ LAN_BIND_IP=192.168.x.y TAILSCALE_BIND_IP=100.x.y.z \
 
 - **ЛР6 · Как обучается сеть** — четыре последовательных упражнения: один нейрон, градиентный спуск, живая MLP, диагностика.
 - **ЛР7 · Как выбрать модель** — мастер из пяти этапов: данные, постановка, обучение, сравнение, Orange.
-- **Теория и справка** — Train/Test/Control, Loss, GF/BF, overfitting и Orange.
+- **ЛР8 · Ассоциативная память** — три экрана: образы и сеть Хопфилда, восстановление из шума с экспериментами, исследования бассейнов/восстановления/робастности и экспорт. Отдельное NumPy-ядро `src/lab08_hopfield.py`, без backpropagation и без `Lab07Engine`.
+- **Теория и справка** — Train/Test/Control, Loss, GF/BF, overfitting, Orange и сеть Хопфилда.
 
 ## Проверки
 
@@ -72,7 +73,23 @@ python -m pip install -r requirements-dev.txt
 pytest -q
 ```
 
-См. [STUDENT_GUIDE.md](STUDENT_GUIDE.md), [TEACHER_GUIDE.md](TEACHER_GUIDE.md), [UX_REVIEW.md](UX_REVIEW.md), [LAB07_IMPLEMENTATION_NOTES.md](LAB07_IMPLEMENTATION_NOTES.md).
+См. [STUDENT_GUIDE.md](STUDENT_GUIDE.md), [TEACHER_GUIDE.md](TEACHER_GUIDE.md), [UX_REVIEW.md](UX_REVIEW.md), [LAB07_IMPLEMENTATION_NOTES.md](LAB07_IMPLEMENTATION_NOTES.md), [STUDENT_GUIDE_LAB08.md](STUDENT_GUIDE_LAB08.md), [TEACHER_GUIDE_LAB08.md](TEACHER_GUIDE_LAB08.md), [LAB08_IMPLEMENTATION_NOTES.md](LAB08_IMPLEMENTATION_NOTES.md), [LAB08_ANSWERS.md](LAB08_ANSWERS.md).
+
+## ЛР8: сеть Хопфилда
+
+Маршрут: «Образы и сеть» → «Восстановление и эксперименты» → «Исследование свойств и отчёт».
+Выберите 1/3/7 образов, нажмите «Сформировать память», затем шумовой вход и
+«Восстановить до устойчивости». Сохранённые эксперименты не исчезают при смене K,
+шума, порядка или экрана; «Новый эксперимент» сбрасывает только текущий прогон.
+ZIP на экране 3/3 содержит CSV для Orange, JSON истории, `report.md`,
+`README_ORANGE.md` и PNG. Orange не обучает сеть Хопфилда: он визуализирует
+готовые CSV.
+
+Пределы: N ≤ 256 (в интерфейсе 4×4/5×5/7×7), K ∈ {1,3,7}, Monte Carlo до 5000
+стартов, полный перебор 2^N только при N≤16, 100 обходов по умолчанию, размер
+ZIP/истории ограничен. Исходный `lab8.doc`/`hopfield.rar`/PDF в среде
+отсутствуют; демонстрационные образы — собственный учебный набор, а не вариант
+преподавателя.
 
 ## ЛР7: сравнение моделей
 

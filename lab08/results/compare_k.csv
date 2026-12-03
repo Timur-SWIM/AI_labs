@@ -1,0 +1,4 @@
+﻿K,N,seed,trials,unique_memories,stable_patterns,max_abs_correlation,basin_positive,basin_negative,basin_spurious,basin_cycle,basin_limit,unique_attractors,mean_basin_sweeps,fixed_share,recall_k,recall_rate_at_k,max_k_rate_95,max_k_all_success,robustness_baseline_rate
+1,49,42,500,1,1,0.0,0.484,0.516,0.0,0.0,0.0,2,1.0,1.0,5,1.0,24.0,24.0,1.0
+3,49,42,500,3,3,0.5102040816326531,0.518,0.482,0.0,0.0,0.0,6,1.132,1.0,5,1.0,10.0,8.0,1.0
+7,49,42,500,7,4,0.673469387755102,0.33,0.41,0.26,0.0,0.0,17,1.928,1.0,5,0.4,,,0.4375
