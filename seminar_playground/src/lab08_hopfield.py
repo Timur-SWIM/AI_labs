@@ -948,6 +948,7 @@ def estimate_basins(
     attractor_counts: dict[bytes, dict] = {}
     chunk_size = 4096 if exhaustive else min(500, run_count)
     processed = 0
+    sweeps_total = 0
 
     for start, stop in _chunks(run_count, chunk_size):
         chunk = starts[start:stop]
@@ -955,6 +956,7 @@ def estimate_basins(
             batch = run_batch(weights, chunk, policy=policy, seed=seed, max_sweeps=max_sweeps)
             finals = batch["final_states"]
             statuses = batch["status"]
+            sweeps_total += int(sum(batch["sweeps"]))
         else:
             finals_list = []
             statuses_list = []
@@ -965,6 +967,7 @@ def estimate_basins(
                 )
                 finals_list.append(result.final_state)
                 statuses_list.append(result.status)
+                sweeps_total += int(result.sweeps)
             finals = np.asarray(finals_list, dtype=np.int8)
             statuses = statuses_list
         classifications = _classify_batch(finals, statuses, xi)
@@ -996,6 +999,8 @@ def estimate_basins(
         entry["fraction"] = entry["count"] / run_count
     totals = {key: int(counts[key]) for key in ("positive", "negative", "spurious", "cycle", "limit")}
     fractions = {key: totals[key] / run_count for key in totals}
+    mean_sweeps = sweeps_total / float(run_count)
+    fixed_share = (totals["positive"] + totals["negative"] + totals["spurious"]) / float(run_count)
     warnings: list[str] = []
     if method == "monte_carlo":
         warnings.append(
@@ -1021,6 +1026,8 @@ def estimate_basins(
         "per_pattern": per_pattern,
         "attractors": attractors,
         "unique_attractors": len(attractors),
+        "mean_sweeps": mean_sweeps,
+        "fixed_share": fixed_share,
         "state_space": 2**n,
         "sample_fraction": sample_fraction,
         "canonical": canonical,

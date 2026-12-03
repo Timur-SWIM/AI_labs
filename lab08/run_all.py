@@ -183,7 +183,8 @@ def main() -> int:
             {"K": k, "N": n, "method": basins["method"], "trials": basins["trials"],
              "seed": basins["seed"], "outcome": kind,
              "count": basins["counts"][kind], "fraction": basins["fractions"][kind],
-             "unique_attractors": basins["unique_attractors"]}
+             "unique_attractors": basins["unique_attractors"],
+             "mean_sweeps": basins["mean_sweeps"], "fixed_share": basins["fixed_share"]}
             for kind in ("positive", "negative", "spurious", "cycle", "limit")
         ])
         write_csv(f"results/basins_K{k}.csv", basin_frame)
@@ -271,6 +272,8 @@ def main() -> int:
             "basin_cycle": basins["fractions"]["cycle"],
             "basin_limit": basins["fractions"]["limit"],
             "unique_attractors": basins["unique_attractors"],
+            "mean_basin_sweeps": basins.get("mean_sweeps"),
+            "fixed_share": basins.get("fixed_share"),
             "recall_k": config["recall_noise_k"],
             "recall_rate_at_k": rate_at_noise["rate"] if rate_at_noise else None,
             "max_k_rate_95": recall["max_k_rate_95"],

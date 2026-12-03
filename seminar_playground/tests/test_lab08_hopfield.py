@@ -222,6 +222,8 @@ def test_basins_counts_are_consistent():
     assert all(np.isfinite(list(result["fractions"].values())))
     assert result["state_space"] == 2**16
     assert result["sample_fraction"] < 1.0
+    assert result["mean_sweeps"] > 0
+    assert 0.0 <= result["fixed_share"] <= 1.0
 
 
 def test_exhaustive_basins_small_and_refusal_large():

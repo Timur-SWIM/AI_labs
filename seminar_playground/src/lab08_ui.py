@@ -1185,7 +1185,9 @@ def _study_basins(memory: dict) -> None:
         inner = result["result"]
         st.caption(
             f"Метод: **{inner['method']}**, проб: {inner['trials']}, seed: {inner['seed']}, "
-            f"уникальных аттракторов: {inner['unique_attractors']}."
+            f"уникальных аттракторов: {inner['unique_attractors']}, "
+            f"среднее число обходов: {inner.get('mean_sweeps', 0):.2f}, "
+            f"доля фиксированных исходов: {inner.get('fixed_share', 0):.1%}."
         )
         st.dataframe(pd.DataFrame(result["rows"]), hide_index=True, use_container_width=True)
         st.plotly_chart(visuals.basin_bar_figure(inner["fractions"]), use_container_width=True)

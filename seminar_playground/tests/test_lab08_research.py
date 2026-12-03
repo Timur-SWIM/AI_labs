@@ -97,6 +97,8 @@ def test_compare_load_uses_identical_conditions():
     assert all(row["N"] == 16 for row in study["rows"])
     assert all(row["seed"] == 9 for row in study["rows"])
     assert all(row["policy"] == "sequential" for row in study["rows"])
+    assert all(row["mean_basin_sweeps"] is not None for row in study["rows"])
+    assert all(0.0 <= row["fixed_share"] <= 1.0 for row in study["rows"])
     assert study["details"][0]["basins"]["trials"] == 40
 
 

@@ -176,6 +176,8 @@ def basin_rows(result: dict) -> list[dict]:
             "count": result["counts"].get(kind, 0),
             "fraction": result["fractions"].get(kind, 0.0),
             "unique_attractors": result["unique_attractors"],
+            "mean_sweeps": result.get("mean_sweeps"),
+            "fixed_share": result.get("fixed_share"),
             "state_space": result["state_space"],
         })
     return rows
@@ -437,6 +439,8 @@ def compare_load_study(
             "basin_cycle": basins["fractions"]["cycle"],
             "basin_limit": basins["fractions"]["limit"],
             "unique_attractors": basins["unique_attractors"],
+            "mean_basin_sweeps": basins.get("mean_sweeps"),
+            "fixed_share": basins.get("fixed_share"),
             "recall_k": noise_k,
             "recall_rate_at_k": recall_rate_at_k,
             "robustness_rate_baseline": robustness_rate,

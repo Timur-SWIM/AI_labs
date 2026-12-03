@@ -1,6 +1,6 @@
 # Отчёт · ЛР8 «Ассоциативная память. Сеть Хопфилда»
 
-Сформирован: 2026-12-03T19:46:30+00:00
+Сформирован: 2026-12-03T19:49:01+00:00
 
 ## Источник и ограничения
 
@@ -11,11 +11,11 @@ PDF-журнал (стр. 49–53), `lab8.doc` и `hopfield.rar` в рабоче
 
 ## Сводная таблица
 
-| K | N | seed | trials | unique_memories | stable_patterns | max_abs_correlation | basin_positive | basin_negative | basin_spurious | basin_cycle | basin_limit | unique_attractors | recall_k | recall_rate_at_k | max_k_rate_95 | max_k_all_success | robustness_baseline_rate |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 49 | 42 | 500 | 1 | 1 | 0 | 0.484 | 0.516 | 0 | 0 | 0 | 2 | 5 | 1 | 24 | 24 | 1 |
-| 3 | 49 | 42 | 500 | 3 | 3 | 0.5102 | 0.518 | 0.482 | 0 | 0 | 0 | 6 | 5 | 1 | 10 | 8 | 1 |
-| 7 | 49 | 42 | 500 | 7 | 4 | 0.6735 | 0.33 | 0.41 | 0.26 | 0 | 0 | 17 | 5 | 0.4 | — | — | 0.4375 |
+| K | N | seed | trials | unique_memories | stable_patterns | max_abs_correlation | basin_positive | basin_negative | basin_spurious | basin_cycle | basin_limit | unique_attractors | mean_basin_sweeps | fixed_share | recall_k | recall_rate_at_k | max_k_rate_95 | max_k_all_success | robustness_baseline_rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 49 | 42 | 500 | 1 | 1 | 0 | 0.484 | 0.516 | 0 | 0 | 0 | 2 | 1 | 1 | 5 | 1 | 24 | 24 | 1 |
+| 3 | 49 | 42 | 500 | 3 | 3 | 0.5102 | 0.518 | 0.482 | 0 | 0 | 0 | 6 | 1.132 | 1 | 5 | 1 | 10 | 8 | 1 |
+| 7 | 49 | 42 | 500 | 7 | 4 | 0.6735 | 0.33 | 0.41 | 0.26 | 0 | 0 | 17 | 1.928 | 1 | 5 | 0.4 | — | — | 0.4375 |
 
 ## Устойчивость эталонов
 
@@ -56,13 +56,13 @@ PDF-журнал (стр. 49–53), `lab8.doc` и `hopfield.rar` в рабоче
 
 ### Бассейны
 
-| K | N | method | trials | seed | outcome | count | fraction | unique_attractors |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 49 | monte_carlo | 500 | 42 | positive | 242 | 0.484 | 2 |
-| 1 | 49 | monte_carlo | 500 | 42 | negative | 258 | 0.516 | 2 |
-| 1 | 49 | monte_carlo | 500 | 42 | spurious | 0 | 0 | 2 |
-| 1 | 49 | monte_carlo | 500 | 42 | cycle | 0 | 0 | 2 |
-| 1 | 49 | monte_carlo | 500 | 42 | limit | 0 | 0 | 2 |
+| K | N | method | trials | seed | outcome | count | fraction | unique_attractors | mean_sweeps | fixed_share |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 49 | monte_carlo | 500 | 42 | positive | 242 | 0.484 | 2 | 1 | 1 |
+| 1 | 49 | monte_carlo | 500 | 42 | negative | 258 | 0.516 | 2 | 1 | 1 |
+| 1 | 49 | monte_carlo | 500 | 42 | spurious | 0 | 0 | 2 | 1 | 1 |
+| 1 | 49 | monte_carlo | 500 | 42 | cycle | 0 | 0 | 2 | 1 | 1 |
+| 1 | 49 | monte_carlo | 500 | 42 | limit | 0 | 0 | 2 | 1 | 1 |
 
 ### Восстановление при шуме
 
@@ -127,13 +127,13 @@ _Нет данных._
 
 ### Бассейны
 
-| K | N | method | trials | seed | outcome | count | fraction | unique_attractors |
-|---|---|---|---|---|---|---|---|---|
-| 3 | 49 | monte_carlo | 500 | 42 | positive | 259 | 0.518 | 6 |
-| 3 | 49 | monte_carlo | 500 | 42 | negative | 241 | 0.482 | 6 |
-| 3 | 49 | monte_carlo | 500 | 42 | spurious | 0 | 0 | 6 |
-| 3 | 49 | monte_carlo | 500 | 42 | cycle | 0 | 0 | 6 |
-| 3 | 49 | monte_carlo | 500 | 42 | limit | 0 | 0 | 6 |
+| K | N | method | trials | seed | outcome | count | fraction | unique_attractors | mean_sweeps | fixed_share |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 49 | monte_carlo | 500 | 42 | positive | 259 | 0.518 | 6 | 1.132 | 1 |
+| 3 | 49 | monte_carlo | 500 | 42 | negative | 241 | 0.482 | 6 | 1.132 | 1 |
+| 3 | 49 | monte_carlo | 500 | 42 | spurious | 0 | 0 | 6 | 1.132 | 1 |
+| 3 | 49 | monte_carlo | 500 | 42 | cycle | 0 | 0 | 6 | 1.132 | 1 |
+| 3 | 49 | monte_carlo | 500 | 42 | limit | 0 | 0 | 6 | 1.132 | 1 |
 
 ### Восстановление при шуме
 
@@ -202,13 +202,13 @@ _Нет данных._
 
 ### Бассейны
 
-| K | N | method | trials | seed | outcome | count | fraction | unique_attractors |
-|---|---|---|---|---|---|---|---|---|
-| 7 | 49 | monte_carlo | 500 | 42 | positive | 165 | 0.33 | 17 |
-| 7 | 49 | monte_carlo | 500 | 42 | negative | 205 | 0.41 | 17 |
-| 7 | 49 | monte_carlo | 500 | 42 | spurious | 130 | 0.26 | 17 |
-| 7 | 49 | monte_carlo | 500 | 42 | cycle | 0 | 0 | 17 |
-| 7 | 49 | monte_carlo | 500 | 42 | limit | 0 | 0 | 17 |
+| K | N | method | trials | seed | outcome | count | fraction | unique_attractors | mean_sweeps | fixed_share |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 7 | 49 | monte_carlo | 500 | 42 | positive | 165 | 0.33 | 17 | 1.928 | 1 |
+| 7 | 49 | monte_carlo | 500 | 42 | negative | 205 | 0.41 | 17 | 1.928 | 1 |
+| 7 | 49 | monte_carlo | 500 | 42 | spurious | 130 | 0.26 | 17 | 1.928 | 1 |
+| 7 | 49 | monte_carlo | 500 | 42 | cycle | 0 | 0 | 17 | 1.928 | 1 |
+| 7 | 49 | monte_carlo | 500 | 42 | limit | 0 | 0 | 17 | 1.928 | 1 |
 
 ### Восстановление при шуме
 
@@ -298,4 +298,4 @@ _Нет данных._
 - Для неканонических матриц (шум без симметрии/диагонали) теорема о невозрастании энергии не применяется; в таблицах есть отдельные условия.
 - «Гарантированного k» нет: восстановление оценено статистически, а не полным перебором всех искажений.
 
-Время выполнения: 11.0 с.
+Время выполнения: 10.9 с.

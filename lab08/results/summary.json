@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T19:46:30+00:00",
+  "generated_at": "2026-12-03T19:49:01+00:00",
   "config": {
     "seed": 42,
     "grid_size": 7,
@@ -47,7 +47,7 @@
     3,
     7
   ],
-  "elapsed_seconds": 11.05,
+  "elapsed_seconds": 10.86,
   "compare": [
     {
       "K": 1,
@@ -63,6 +63,8 @@
       "basin_cycle": 0.0,
       "basin_limit": 0.0,
       "unique_attractors": 2,
+      "mean_basin_sweeps": 1.0,
+      "fixed_share": 1.0,
       "recall_k": 5,
       "recall_rate_at_k": 1.0,
       "max_k_rate_95": 24,
@@ -83,6 +85,8 @@
       "basin_cycle": 0.0,
       "basin_limit": 0.0,
       "unique_attractors": 6,
+      "mean_basin_sweeps": 1.132,
+      "fixed_share": 1.0,
       "recall_k": 5,
       "recall_rate_at_k": 1.0,
       "max_k_rate_95": 10,
@@ -103,6 +107,8 @@
       "basin_cycle": 0.0,
       "basin_limit": 0.0,
       "unique_attractors": 17,
+      "mean_basin_sweeps": 1.928,
+      "fixed_share": 1.0,
       "recall_k": 5,
       "recall_rate_at_k": 0.4,
       "max_k_rate_95": null,

@@ -1,6 +1,6 @@
-﻿K,N,method,trials,seed,outcome,count,fraction,unique_attractors
-7,49,monte_carlo,500,42,positive,165,0.33,17
-7,49,monte_carlo,500,42,negative,205,0.41,17
-7,49,monte_carlo,500,42,spurious,130,0.26,17
-7,49,monte_carlo,500,42,cycle,0,0.0,17
-7,49,monte_carlo,500,42,limit,0,0.0,17
+﻿K,N,method,trials,seed,outcome,count,fraction,unique_attractors,mean_sweeps,fixed_share
+7,49,monte_carlo,500,42,positive,165,0.33,17,1.928,1.0
+7,49,monte_carlo,500,42,negative,205,0.41,17,1.928,1.0
+7,49,monte_carlo,500,42,spurious,130,0.26,17,1.928,1.0
+7,49,monte_carlo,500,42,cycle,0,0.0,17,1.928,1.0
+7,49,monte_carlo,500,42,limit,0,0.0,17,1.928,1.0
