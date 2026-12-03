@@ -1,0 +1,12 @@
+﻿K,index,name,stable,status,kind,final_kind,sweeps,hamming
+1,0,Крест,True,fixed,positive,positive,1,0
+3,0,Крест,True,fixed,positive,positive,1,0
+3,1,Рамка,True,fixed,positive,positive,1,0
+3,2,Буква Т,True,fixed,positive,positive,1,0
+7,0,Крест,True,fixed,positive,positive,1,0
+7,1,Рамка,False,fixed,spurious,spurious,3,3
+7,2,Буква Т,True,fixed,positive,positive,1,0
+7,3,Буква L,False,fixed,spurious,spurious,3,10
+7,4,Крест X,True,fixed,positive,positive,1,0
+7,5,Ромб,True,fixed,positive,positive,1,0
+7,6,Уголки,False,fixed,negative,negative,3,8

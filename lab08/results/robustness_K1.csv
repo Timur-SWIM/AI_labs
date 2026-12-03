@@ -1,0 +1,18 @@
+﻿K,N,seed,condition,label,noise_level,input_noise_k,trials,successes,rate,symmetric,zero_diagonal,canonical,asymmetry_frobenius,max_abs_diagonal,energy_monotonicity_guaranteed
+1,49,42,baseline,Базовая W без шума,0.0,5,80,80,1.0,True,True,True,0.0,0.0,True
+1,49,42,noise_symmetry_zero,Шум + симметрия + нули диагонали,0.0,5,80,80,1.0,True,True,True,0.0,0.0,True
+1,49,42,noise_zero,Шум + нули диагонали (без симметрии),0.0,5,80,80,1.0,True,True,True,0.0,0.0,True
+1,49,42,noise_symmetry,Шум + симметрия (без нулевой диагонали),0.0,5,80,80,1.0,True,True,True,0.0,0.0,True
+1,49,42,noise_only,Шум (без гарантий симметрии и диагонали),0.0,5,80,80,1.0,True,True,True,0.0,0.0,True
+1,49,42,noise_symmetry_zero,Шум + симметрия + нули диагонали,0.05,5,80,80,1.0,True,True,True,0.0,0.0,True
+1,49,42,noise_zero,Шум + нули диагонали (без симметрии),0.05,5,80,80,1.0,False,True,False,0.06962823965510441,0.0,False
+1,49,42,noise_symmetry,Шум + симметрия (без нулевой диагонали),0.05,5,80,80,1.0,True,False,False,0.0,0.00186619638830116,False
+1,49,42,noise_only,Шум (без гарантий симметрии и диагонали),0.05,5,80,80,1.0,False,False,False,0.06962823965510441,0.00186619638830116,False
+1,49,42,noise_symmetry_zero,Шум + симметрия + нули диагонали,0.1,5,80,80,1.0,True,True,True,0.0,0.0,True
+1,49,42,noise_zero,Шум + нули диагонали (без симметрии),0.1,5,80,80,1.0,False,True,False,0.13925647931020882,0.0,False
+1,49,42,noise_symmetry,Шум + симметрия (без нулевой диагонали),0.1,5,80,80,1.0,True,False,False,0.0,0.00373239277660232,False
+1,49,42,noise_only,Шум (без гарантий симметрии и диагонали),0.1,5,80,80,1.0,False,False,False,0.13925647931020882,0.00373239277660232,False
+1,49,42,noise_symmetry_zero,Шум + симметрия + нули диагонали,0.2,5,80,80,1.0,True,True,True,0.0,0.0,True
+1,49,42,noise_zero,Шум + нули диагонали (без симметрии),0.2,5,80,80,1.0,False,True,False,0.27851295862041764,0.0,False
+1,49,42,noise_symmetry,Шум + симметрия (без нулевой диагонали),0.2,5,80,80,1.0,True,False,False,0.0,0.00746478555320464,False
+1,49,42,noise_only,Шум (без гарантий симметрии и диагонали),0.2,5,80,80,1.0,False,False,False,0.27851295862041764,0.00746478555320464,False
